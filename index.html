@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explora RD — Menú Dinámico JSON</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a class="brand" href="#inicio"><span>🇩🇴</span> Explora RD</a>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      <nav id="mainNav" aria-label="Menú principal">
+        <ul class="menu-list" id="dynamicMenu"></ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Formulario para agregar o editar opciones -->
+    <section class="card">
+      <h2 id="formTitle">Agregar opción al menú</h2>
+      <form id="menuForm" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="optId">ID único *</label>
+            <input type="number" id="optId" min="1" placeholder="Ej: 5" required />
+          </div>
+          <div class="form-group">
+            <label for="optIcono">Icono (emoji o texto corto)</label>
+            <input type="text" id="optIcono" maxlength="6" placeholder="Ej: 🍽️" />
+          </div>
+          <div class="form-group">
+            <label for="optNombre">Nombre *</label>
+            <input type="text" id="optNombre" maxlength="40" placeholder="Ej: Gastronomía" required />
+          </div>
+          <div class="form-group">
+            <label for="optTipo">Tipo de evento *</label>
+            <select id="optTipo">
+              <option value="enlace">Redirigir a enlace</option>
+              <option value="accion">Ejecutar función (Reserva rápida)</option>
+              <option value="submenu">Abrir submenú</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label for="optEnlace">Enlace (#ancla, /ruta o https://...) *</label>
+            <input type="text" id="optEnlace" placeholder="Ej: #gastronomia o https://ejemplo.com" required />
+          </div>
+          <div class="form-group full" id="submenuGroup" style="display: none;">
+            <label for="optSubmenu">Subopciones (formato: Nombre|Enlace, una por línea)</label>
+            <textarea id="optSubmenu" rows="3" placeholder="Comida Criolla|#criolla&#10;Cafés y Dulces|#cafes"></textarea>
+          </div>
+          <div class="form-group full form-actions">
+            <button type="submit" class="btn-primary" id="submitBtn">Guardar opción</button>
+            <button type="button" class="btn-secondary" id="cancelEditBtn" style="display: none;">Cancelar edición</button>
+          </div>
+        </div>
+      </form>
+
+      <div id="feedbackMsg" class="feedback" role="alert"></div>
+
+      <div class="event-log" id="eventLog">
+        <strong>Estado / Eventos:</strong> Listo para interactuar con el menú.
+      </div>
+    </section>
+
+    <!-- Lista de opciones actuales y JSON en vivo -->
+    <section class="card">
+      <h2>Opciones activas y estructura JSON</h2>
+      <div class="items-list" id="adminItemsList"></div>
+
+      <div class="json-section">
+        <label for="jsonRawEditor">Estructura JSON en vivo (editable sin recargar)</label>
+        <textarea id="jsonRawEditor" class="json-editor"></textarea>
+        <div class="json-actions">
+          <button type="button" class="btn-secondary" id="applyJsonBtn">Aplicar cambios del JSON</button>
+          <button type="button" class="btn-secondary" id="resetJsonBtn">Restaurar por defecto</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
